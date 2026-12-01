@@ -15,10 +15,12 @@
     "typecheck": "tsc --noEmit",
     "db:migrate": "npm run -w @app/core db:migrate",
     "db:reset": "docker compose down -v && docker compose up -d && sleep 2 && npm run db:migrate",
-    "job:example-daily": "npm run -w @app/jobs job:example-daily"
+    "job:example-daily": "npm run -w @app/jobs job:example-daily",
+    "scheduler": "node scripts/scheduler.mjs"
   },
   "dependencies": {
-    "tsx": "^4.19.2"
+    "tsx": "^4.19.2",
+    "node-cron": "^4.6.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

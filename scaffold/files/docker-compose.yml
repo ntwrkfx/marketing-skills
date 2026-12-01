@@ -1,12 +1,16 @@
+# Self-hosted, loopback-only example. Do not expose the dashboard without auth.
+x-app-env: &app-env
+  DATABASE_URL: \${DATABASE_URL_DOCKER:-postgres://postgres:postgres@postgres:5432/app}
+
 services:
   postgres:
     image: postgres:16
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: \${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: app
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -14,6 +18,50 @@ services:
       interval: 2s
       timeout: 5s
       retries: 10
+
+  migrate:
+    profiles: ["production"]
+    build: .
+    command: npm run db:migrate
+    environment: *app-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  dashboard:
+    profiles: ["production"]
+    build: .
+    command: node packages/dashboard/.next/standalone/packages/dashboard/server.js
+    environment:
+      <<: *app-env
+      HOSTNAME: "0.0.0.0"
+      PORT: "3000"
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  scheduler:
+    profiles: ["production"]
+    build: .
+    command: npm run scheduler
+    environment: *app-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  job:
+    profiles: ["jobs"]
+    build: .
+    command: npm run job:example-daily
+    environment: *app-env
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   pgdata:

@@ -1,8 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Single image builds both the dashboard service and the cron jobs.
-# `graphed deploy` uploads this repo and builds this Dockerfile; the manifest
-# (graphed.yaml) decides which commands run as services vs jobs.
+# Docker Compose builds this image and runs dashboard, jobs and migrations.
 
 FROM node:24-slim AS deps
 WORKDIR /app
@@ -32,7 +31,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 
 # Ship the whole build stage. Plugins extend the scaffold with root-level
-# paths beyond packages/ (graphed.yaml for projectRoot(), clients/ for
+# paths beyond packages/ (marketing.local.json for projectRoot(), clients/ for
 # per-client plugin config, ...), so an allowlist of COPY paths breaks in
 # cloud while working locally. .dockerignore is the denylist for what enters
 # the image — keep secret-bearing files listed there.
@@ -43,5 +42,5 @@ COPY --from=build /app ./
 COPY --from=build /app/packages/dashboard/.next/static ./packages/dashboard/.next/standalone/packages/dashboard/.next/static
 COPY --from=build /app/packages/dashboard/public ./packages/dashboard/.next/standalone/packages/dashboard/public
 
-# The manifest's services.dashboard.command runs this same entrypoint.
+# Docker Compose's dashboard service runs this same entrypoint.
 CMD ["node", "packages/dashboard/.next/standalone/packages/dashboard/server.js"]

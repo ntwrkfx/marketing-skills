@@ -13,7 +13,7 @@ const nextConfig = {
   // Standalone output keeps the production image small. Tracing from the
   // repo root puts server.js at
   // packages/dashboard/.next/standalone/packages/dashboard/server.js,
-  // which is the command graphed.yaml runs.
+  // which is the command Docker Compose runs.
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "..", ".."),
 };
