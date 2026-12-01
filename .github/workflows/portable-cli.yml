@@ -1,0 +1,40 @@
+name: Portable marketing CLI
+
+on:
+  pull_request:
+    paths:
+      - "scripts/marketing.mjs"
+      - "tests/marketing.test.mjs"
+      - "index.json"
+      - "scaffold/**"
+      - ".github/workflows/portable-cli.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/marketing.mjs"
+      - "tests/marketing.test.mjs"
+      - "index.json"
+      - "scaffold/**"
+      - ".github/workflows/portable-cli.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check CLI syntax and tests
+        run: |
+          node --check scripts/marketing.mjs
+          node --test tests/marketing.test.mjs
+          node scripts/marketing.mjs validate
+      - name: Check generated app without credentials
+        run: |
+          node scripts/marketing.mjs init ci-test --dir /tmp/marketing-ci-test
+          node --check /tmp/marketing-ci-test/scripts/scheduler.mjs
+          docker compose --project-directory /tmp/marketing-ci-test -f /tmp/marketing-ci-test/docker-compose.yml config --quiet
