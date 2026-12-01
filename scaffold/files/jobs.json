@@ -1,0 +1,10 @@
+{
+  "jobs": [
+    {
+      "name": "example-daily",
+      "script": "job:example-daily",
+      "cron": "0 13 * * *",
+      "timezone": "America/New_York"
+    }
+  ]
+}

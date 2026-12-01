@@ -3,9 +3,9 @@
   "scaffolds": [
     {
       "name": "base",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "path": "scaffold",
-      "description": "Minimal marketing-software spine: Postgres + cron job + Next.js dashboard with plugin slots"
+      "description": "Portable marketing scaffold: Postgres, Next.js, Docker Compose and local scheduled jobs"
     }
   ],
   "plugins": [

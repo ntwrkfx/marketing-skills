@@ -1,12 +1,10 @@
 import { destroyDb, getDb } from "@app/core";
 
-// Entrypoint for the example-daily cron job in graphed.yaml. Run it locally
-// with `npm run job:example-daily` (uses .env), trigger it in the cloud with
-// `graphed jobs run example-daily`.
+// Run manually with npm run job:example-daily or on schedule via jobs.json.
 async function main(): Promise<void> {
-  const message = `heartbeat from ${process.env.GRAPHED_TOKEN ? "graphed cloud" : "local dev"}`;
-  await getDb().insertInto("example_heartbeats").values({ message }).execute();
-  console.log(`Inserted: ${message}`);
+  await getDb().insertInto("example_heartbeats")
+    .values({ message: "self-hosted heartbeat" }).execute();
+  console.log("Inserted self-hosted heartbeat");
   await destroyDb();
 }
 

@@ -10,3 +10,6 @@ dist
 .env*
 .graphed
 docker-compose.yml
+
+# Staged reference kits must not enter runtime images.
+.marketing

@@ -5,8 +5,7 @@ import { z } from "zod";
 // Environment access for every process type (jobs, dashboard routes, scripts).
 //
 // Precedence: variables already present in the environment always win; a
-// project-root .env fills the gaps in local development. In Graphed cloud the
-// platform injects env directly and no .env exists — loading is a no-op there.
+// project-root .env fills the gaps in local development. In Docker Compose the process receives DATABASE_URL via the service environment.
 //
 // Convention: never read process.env from app code. Each domain declares a
 // zod schema and calls envSlice() — validated at first use, so the dashboard
@@ -14,14 +13,14 @@ import { z } from "zod";
 
 /**
  * Finds the project root by walking up from `from`: the nearest directory
- * containing graphed.yaml (or, failing that, a .env). Falls back to the
+ * containing marketing.local.json (or, failing that, a .env). Falls back to the
  * starting directory so relative-path resolution degrades, never throws.
  */
 export function projectRoot(from: string = process.cwd()): string {
   let dir = resolve(from);
   while (true) {
     if (
-      existsSync(join(dir, "graphed.yaml")) ||
+      existsSync(join(dir, "marketing.local.json")) ||
       existsSync(join(dir, ".env"))
     ) {
       return dir;
@@ -73,7 +72,7 @@ export function envSlice<S extends z.ZodType>(schema: S): z.infer<S> {
 }
 
 const coreEnvSchema = z.object({
-  // Local: from .env (see env.example). Cloud: injected from databases.primary.
+  // Local: from .env. Compose: injected via service environment.
   DATABASE_URL: requiredString(
     "DATABASE_URL is not set — copy env.example to .env locally",
   ).min(1, "DATABASE_URL is not set — copy env.example to .env locally"),
