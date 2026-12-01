@@ -38,3 +38,17 @@ jobs:
           node scripts/marketing.mjs init ci-test --dir /tmp/marketing-ci-test
           node --check /tmp/marketing-ci-test/scripts/scheduler.mjs
           docker compose --project-directory /tmp/marketing-ci-test -f /tmp/marketing-ci-test/docker-compose.yml config --quiet
+
+      - name: Install and compile generated scaffold
+        working-directory: /tmp/marketing-ci-test
+        run: |
+          npm install --no-audit --no-fund
+          npm run typecheck
+          npm run build
+      - name: Run database migration and heartbeat
+        working-directory: /tmp/marketing-ci-test
+        run: |
+          docker compose up -d postgres
+          npm run db:migrate
+          npm run job:example-daily
+          docker compose down
