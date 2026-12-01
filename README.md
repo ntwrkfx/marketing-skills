@@ -1,5 +1,18 @@
 # Marketing Skills
 
+> **Free, self-hosted scaffold available (migration in progress).** Create and
+> run a local project without Graphed CLI or a Graphed account. Existing
+> marketing skills and channel plugins still reference Graphed-hosted services;
+> they are **not automatically portable**. See [PORTABILITY.md](PORTABILITY.md).
+
+```bash
+node scripts/marketing.mjs list
+node scripts/marketing.mjs validate
+node scripts/marketing.mjs init my-marketing-app --name "My Marketing App"
+node --test tests/marketing.test.mjs
+```
+
+
 Skills, instructions, and templates for your coding agent to do marketing.
 
 Hand this page to the agent that writes code for you. It reads the instructions, adapts the template into your project, and you review the result.

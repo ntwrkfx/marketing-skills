@@ -1,5 +1,12 @@
 # Authoring the registry
 
+> Portable-mode update: `scripts/marketing.mjs` provides free local catalog
+> inspection, scaffold creation and kit staging. The legacy Graphed CLI and
+> cloud-specific instructions below are retained as historical reference;
+> they are **not** the path for portable projects. See
+> [PORTABILITY.md](PORTABILITY.md) for remaining migration gates.
+
+
 [README.md](README.md) is the page marketers see. Keep that page in plain
 language. Maintainer notes live here.
 
