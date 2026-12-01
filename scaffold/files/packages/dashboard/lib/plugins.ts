@@ -1,7 +1,7 @@
 // Plugin nav registry — the dashboard's extension point.
 //
-// When you add a capability plugin (`graphed plugins add <name>`), its
-// dashboard pages live under app/<route>/ and get one entry appended here.
+// After a kit is staged and its implementation is verified for this runtime,
+// register its dashboard page under app/<route>/ by adding one entry here.
 // Disabled entries stay in the codebase but are hidden from nav.
 
 export interface PluginNavEntry {

@@ -70,9 +70,9 @@ export default async function OverviewPage() {
           <AlertDescription>
             <p>{data.error}</p>
             <p className="mt-2">
-              Locally: <code>docker compose up -d</code> then{" "}
-              <code>npm run db:migrate</code>. In the cloud the database is
-              provisioned from <code>graphed.yaml</code>.
+              Locally: <code>docker compose up -d postgres</code> then{" "}
+              <code>npm run db:migrate</code>. The production Compose
+              profile runs migrations before the dashboard.
             </p>
           </AlertDescription>
         </Alert>
@@ -120,7 +120,8 @@ export default async function OverviewPage() {
                   <p className="text-sm font-medium">No heartbeats yet</p>
                   <p className="max-w-md text-sm text-muted-foreground">
                     Run <code>npm run job:example-daily</code> locally or{" "}
-                    <code>graphed jobs run example-daily</code> in the cloud.
+                    use the Compose jobs profile. The scheduled job is
+                    configured in <code>jobs.json</code>.
                   </p>
                 </div>
               ) : (
@@ -154,9 +155,10 @@ export default async function OverviewPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              <code>graphed plugins list</code>, then{" "}
-              <code>graphed plugins add &lt;name&gt;</code> and follow the
-              staged AGENT.md.
+              In the marketing-skills registry checkout, run{" "}
+              <code>node scripts/marketing.mjs list</code> and{" "}
+              <code>node scripts/marketing.mjs add &lt;kit&gt; --project &lt;path&gt;</code>.
+              Staging a kit does not make its hosted dependencies portable.
             </CardContent>
           </Card>
         </>
