@@ -8,7 +8,7 @@ and scheduled npm jobs. It does not require Graphed CLI or a Graphed account.
 Requires Node.js 20.12+ and Docker Engine with Compose.
 
 ```bash
-docker compose up -d postgres
+docker compose up -d --wait postgres
 npm install
 npm run db:migrate
 npm run dev

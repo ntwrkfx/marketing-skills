@@ -48,7 +48,7 @@ jobs:
       - name: Run database migration and heartbeat
         working-directory: /tmp/marketing-ci-test
         run: |
-          docker compose up -d postgres
+          docker compose up -d --wait postgres
           npm run db:migrate
           npm run job:example-daily
           docker compose down

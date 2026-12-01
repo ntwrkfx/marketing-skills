@@ -5,7 +5,7 @@ Graphed account, token, warehouse, storage, hosting or tool proxy exists.**
 
 ## Local workflow
 
-- `docker compose up -d postgres` starts the local database.
+- `docker compose up -d --wait postgres` starts the local database.
 - `npm install && npm run db:migrate` installs packages and applies Kysely
   migrations. `npm run dev` starts the dashboard.
 - `docker compose --profile production up -d --build` runs a loopback-only

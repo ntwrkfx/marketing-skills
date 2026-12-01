@@ -70,7 +70,7 @@ export default async function OverviewPage() {
           <AlertDescription>
             <p>{data.error}</p>
             <p className="mt-2">
-              Locally: <code>docker compose up -d postgres</code> then{" "}
+              Locally: <code>docker compose up -d --wait postgres</code> then{" "}
               <code>npm run db:migrate</code>. The production Compose
               profile runs migrations before the dashboard.
             </p>

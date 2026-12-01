@@ -60,7 +60,7 @@ function init(args) {
     schemaVersion: 1, scaffoldVersion: version, project: { slug, name },
   }, null, 2) + "\n");
   console.log("Created " + target);
-  console.log("Next: cd " + target + " && docker compose up -d postgres && npm install && npm run db:migrate && npm run dev");
+  console.log("Next: cd " + target + " && docker compose up -d --wait postgres && npm install && npm run db:migrate && npm run dev");
 }
 function list() {
   for (const plugin of catalog.plugins) console.log("plugin  " + plugin.name + "  [legacy runtime dependencies]");

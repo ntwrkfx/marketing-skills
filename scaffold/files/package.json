@@ -14,7 +14,7 @@
     "build": "npm run -w @app/dashboard build",
     "typecheck": "tsc --noEmit",
     "db:migrate": "npm run -w @app/core db:migrate",
-    "db:reset": "docker compose down -v && docker compose up -d && sleep 2 && npm run db:migrate",
+    "db:reset": "docker compose down -v && docker compose up -d --wait postgres && npm run db:migrate",
     "job:example-daily": "npm run -w @app/jobs job:example-daily",
     "scheduler": "node scripts/scheduler.mjs"
   },
